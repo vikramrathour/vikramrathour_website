@@ -170,12 +170,13 @@ things in pixels, so scaling them safely would mean reworking each paper.
 
 ## The one-minute film
 
-First-time visitors to the home page see a self-playing, 59-second film before
+First-time visitors to the home page see a self-playing, 71-second film before
 the book. It plays in a full-screen frame over the book (`#intro` in
-`index.html`), loaded from `film.html`. Five chapters, told as a talk to the
+`index.html`), loaded from `film.html`. Six chapters, told as a talk to the
 visitor: "You" (empathy: they have read more AI reports than anyone), "The real
 problem" (AI nobody trusts), "Your edge" (everyone buys the same models), "How I
-work", and "Your turn" (the 45-minute call). Captions carry the words; the
+work", "Track record" (25 years, strategy to working code, four results that
+lasted), and "Your turn" (the 45-minute call). Captions carry the words; the
 characters speak in speech bubbles. The figures come from Menlo Ventures, "2026:
 The State of Enterprise AI" (November 2026), credited on screen.
 
