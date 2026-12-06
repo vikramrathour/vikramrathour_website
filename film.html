@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--fg)}
 .film::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-.topbar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1rem,4vw,3rem)}
+.topbar{position:relative;z-index:5;order:-2;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1rem,4vw,3rem)}
 .topbar .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--fg)}
 .topbar .brand img{width:2.6rem;height:auto}
 .topbar .brand b{font-family:var(--serif);font-weight:500;font-size:1.05rem}
@@ -126,11 +126,30 @@ body{background:var(--bg);color:var(--fg)}
 @media (max-width:760px){
   .topbar .brand b{display:none}
   .chapters button .t{display:none}
-  .subs{height:clamp(7rem,20vh,9rem)}
-  .line{font-size:1.2rem}
   .close{grid-template-columns:1fr;justify-items:start;gap:1.25rem}
   .arch{width:7.5rem}
   .big{font-size:2rem}
+}
+/* fact cards: on phones the figures leave the drawing, where they would be too small to read */
+.facts{display:none}
+.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,9vw,3rem);line-height:1;letter-spacing:-.02em;color:var(--terra)}
+.fact span{display:block;margin-top:.35rem;font-size:.875rem;line-height:1.4;color:var(--ink-2)}
+.fsrc{grid-column:1/-1;margin:.25rem 0 0;font-size:.6875rem;letter-spacing:.04em;color:var(--ink-3)}
+
+/* phones and portrait tablets: the talk moves to the top, larger, with the drawing straight under it */
+@media (max-width:760px),(orientation:portrait) and (max-width:1100px){
+  .subs{order:-1;height:auto;margin:.25rem auto 0}
+  .speaker{margin-bottom:.55rem}
+  .lines{flex:none;font-size:clamp(1.5rem,6.4vw,2.3rem);height:3.75em}
+  .line{font-size:inherit;line-height:1.2}
+  .scene{padding:0;place-items:start center;padding-top:clamp(.5rem,3vh,2rem)}
+  .set{width:min(100cqw,200cqh)}
+  .bubble{font-size:max(12px,1.9cqw)}
+  .scene{align-content:start}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem;width:100%;padding:0 1.25rem;margin-top:1.25rem}
+  .fact.wide{grid-column:1/-1}
+  #bStat74,#bStatPlan,#cStat,#bTally,.src{display:none}
+  .tag{font-size:24px}
 }
 </style>
 </head>
@@ -179,8 +198,8 @@ body{background:var(--bg);color:var(--fg)}
             <text class="mono" x="60" y="122">OF AI BUILDERS NOW LET AGENTS RUN WORKFLOWS</text>
           </g>
           <g id="bStatPlan" opacity="0">
-            <text class="fig fig-terra" x="660" y="96" font-size="52">2.5x</text>
-            <text class="mono" x="660" y="122">WHAT COMPANIES SPENT ON AI, VS PLAN</text>
+            <text class="fig fig-terra" x="620" y="96" font-size="52">2.5x</text>
+            <text class="mono" x="620" y="122">WHAT COMPANIES SPENT ON AI, VS PLAN</text>
           </g>
           <g id="bHuman"></g>
           <rect class="top" x="160" y="330" width="230" height="16" rx="6"/><rect class="front" x="178" y="346" width="194" height="94"/>
@@ -189,6 +208,11 @@ body{background:var(--bg);color:var(--fg)}
           <text class="src" x="60" y="492">FIGURES: MENLO VENTURES, “2026: THE STATE OF ENTERPRISE AI”, NOV 2026</text>
         </svg>
         <div class="layer" id="s2l"></div>
+      </div>
+      <div class="facts" aria-hidden="true">
+        <div class="fact" id="mStat74"><b>74%</b><span>of AI builders now let agents run workflows</span></div>
+        <div class="fact" id="mStatPlan"><b>2.5x</b><span>what companies spent on AI, against plan</span></div>
+        <p class="fsrc">Figures: Menlo Ventures, “2026: The State of Enterprise AI”, Nov 2026</p>
       </div>
     </div>
 
@@ -205,6 +229,10 @@ body{background:var(--bg);color:var(--fg)}
           <text class="src" x="60" y="492">FIGURES: MENLO VENTURES, “2026: THE STATE OF ENTERPRISE AI”, NOV 2026</text>
         </svg>
         <div class="layer" id="s3l"></div>
+      </div>
+      <div class="facts" aria-hidden="true">
+        <div class="fact wide" id="mStat86"><b>86%</b><span>of enterprise model spend goes to two labs</span></div>
+        <p class="fsrc">Figures: Menlo Ventures, “2026: The State of Enterprise AI”, Nov 2026</p>
       </div>
     </div>
 
@@ -479,7 +507,7 @@ body{background:var(--bg);color:var(--fg)}
   tl.fromTo(agent.g, { x: 700, opacity: 0 }, { x: 520, opacity: 1, duration: 1, ease: 'power2.out' }, T + .3)
     .fromTo('#bOn circle', { opacity: 0 }, { opacity: 0, duration: .01 }, T);
   e = say('Somewhere in your business, an AI is doing something <em>no one fully trusts.</em>', T + .4);
-  appear('#bStat74', T + 1.2, .6);
+  appear('#bStat74, #mStat74', T + 1.2, .6);
   t = e;
   bubble('#s2l', 52, 63, 'CASE 4471 · AUTO-CLOSED ✓', t - 1.6, 2.6, 'ai');
   bubble('#s2l', 26, 47, 'Wait. Who <em>decided</em> that?', t - .2, 2.4);
@@ -491,7 +519,7 @@ body{background:var(--bg);color:var(--fg)}
   tl.fromTo('#bOn circle', { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .3, stagger: .25, ease: 'back.out(3)' }, e - 3.2);
   t = e;
   e = say('Meanwhile, companies spent <em>2.5 times</em> what they planned on AI this year.', e);
-  appear('#bStatPlan', t + 1.2, .6);
+  appear('#bStatPlan, #mStatPlan', t + 1.2, .6);
   hide('#s2', e);
 
   // ═════ 3 · YOUR EDGE ═════
@@ -501,7 +529,7 @@ body{background:var(--bg);color:var(--fg)}
     { x: 800, label: 'THEIR COMPETITOR', skin: '#E8B896', hair: 'long', hairColor: '#6B4A2B', top: '#23413D' }
   ].map(function (f) {
     var g = el('g', {}, $('#cFirms'));
-    el('text', { class: 'mono', x: f.x + 20, y: 196, 'text-anchor': 'middle' }, g).textContent = f.label;
+    el('text', { class: 'mono tag', x: f.x + 20, y: 196, 'text-anchor': 'middle' }, g).textContent = f.label;
     var p = person(g, { x: f.x - 25, y: 368, s: .8, standing: true, skin: f.skin, hair: f.hair, hairColor: f.hairColor, top: f.top, shirt: '#F7F6F2', tie: f.tie, glasses: f.glasses });
     var m = machine(g, { x: f.x + 65, y: 440, s: .42, feet: true });
     return { g: g, p: p, m: m };
@@ -509,7 +537,7 @@ body{background:var(--bg);color:var(--fg)}
   T = e + .2; tl.addLabel('c2', T); show('#s3', T);
   tl.fromTo(firms.map(function (f) { return f.g; }), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .6, stagger: .2, ease: 'power3.out' }, T + .2);
   e = say('And your competitors are buying <em>the same models</em> you are.', T + .4);
-  appear('#cStat', T + 2, .6);
+  appear('#cStat, #mStat86', T + 2, .6);
   firms.forEach(function (f, i) { tl.to(f.m.g, { y: '-=14', duration: .2, yoyo: true, repeat: 1, ease: 'power2.out' }, T + 2.4 + i * .15); });
   t = e;
   e = say('So the model isn’t your edge. <em>Everything around it is.</em>', e);
