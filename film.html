@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikram Rathour: the one-minute film</title>
+<meta name="description" content="A one-minute film from Vikram Rathour, forward-deployed AI consultant: why your AI is stuck, and what to do about it.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://REPLACE-WITH-YOUR-DOMAIN/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261016">
+<style>
+/* film palette: the site's own tokens, warm paper with slate ink */
+:root{
+  --bg:var(--canvas);
+  --fg:var(--ink);
+  --fg-2:var(--ink-2);
+  --fg-3:var(--ink-3);
+  --rule:var(--hair-2);
+  --sage-lt:#9ED0C9;
+  --furniture:#D6CFC1;
+  --furniture-2:#E6E1D6;
+}
+body{background:var(--bg);color:var(--fg)}
+
+/* ── the stage ── */
+.film{position:relative;height:100vh;height:100svh;min-height:34rem;overflow:hidden;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 80% 60% at 50% 38%,var(--vellum) 0%,var(--bg) 70%)}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb-a{width:42vw;height:42vw;background:var(--terra-pale);left:-14vw;top:-12vw;opacity:.9}
+.orb-b{width:36vw;height:36vw;background:var(--sage-pale);right:-10vw;bottom:-12vw;opacity:.9}
+.film::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.topbar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1rem,4vw,3rem)}
+.topbar .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--fg)}
+.topbar .brand img{width:2.6rem;height:auto}
+.topbar .brand b{font-family:var(--serif);font-weight:500;font-size:1.05rem}
+.skipfilm{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2);text-decoration:none;border:1px solid var(--rule);padding:.6rem 1rem;border-radius:999px;transition:color .2s,border-color .2s}
+.skipfilm:hover{color:var(--fg);border-color:var(--fg-3)}
+
+/* the theatre holds the scenes; a set keeps the drawings at 2:1 */
+.theatre{position:relative;flex:1;min-height:0;container-type:size}
+.scene{position:absolute;inset:0;display:grid;place-items:center;padding:0 clamp(1rem,3vw,3rem)}
+.film-js .scene{visibility:hidden;opacity:0}
+.set{position:relative;width:min(100cqw - 2rem,200cqh,78rem);aspect-ratio:2/1;container-type:inline-size}
+.set > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.layer{position:absolute;inset:0;pointer-events:none}
+
+/* svg furniture and type */
+.floor{stroke:var(--rule);stroke-width:1.5}
+.top{fill:var(--furniture)}
+.front{fill:var(--furniture-2)}
+.mono{font-family:var(--mono);font-size:12px;fill:var(--fg-3);letter-spacing:.06em}
+.src{font-family:var(--mono);font-size:10.5px;fill:rgba(18,26,36,.42);letter-spacing:.05em}
+.fig{font-family:var(--serif);fill:var(--fg);letter-spacing:-.02em}
+.fig-terra{fill:var(--terra)}
+.seg-label{font-family:var(--sans);font-size:15px;font-weight:700;fill:#fff}
+.seg-sub{font-family:var(--sans);font-size:12px;fill:rgba(255,255,255,.75)}
+.step{fill:var(--vellum);stroke:var(--hair-2)}
+.step-label{font-family:var(--sans);font-size:15px;font-weight:700;fill:var(--fg);text-anchor:middle}
+.step-sub{font-family:var(--sans);font-size:12px;fill:var(--fg-2);text-anchor:middle}
+
+/* speech bubbles, sized to the set so they scale with it */
+.bubble{position:absolute;z-index:3;background:var(--vellum);color:var(--ink);border:1px solid var(--hair);font-family:var(--sans);font-weight:600;font-size:max(11px,1.75cqw);line-height:1.3;padding:.55em .9em;border-radius:1em;white-space:nowrap;box-shadow:var(--shadow-lift);opacity:0;visibility:hidden}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-.45em;border:.5em solid transparent;border-top-color:var(--vellum);border-bottom:0;transform:translateX(-50%)}
+.bubble.r::after{left:85%}
+.bubble.vr{background:var(--terra);color:#fff;border-color:var(--terra)}
+.bubble.vr::after{border-top-color:var(--terra)}
+.bubble.ai{background:var(--ink);color:var(--sage-lt);border-color:var(--ink);font-family:var(--mono);font-weight:500;font-size:max(10px,1.5cqw)}
+.bubble.ai::after{border-top-color:var(--ink)}
+.bubble.chip{background:var(--terra-pale);color:var(--terra-dk);border:1.5px solid var(--hair-hot);box-shadow:none;font-size:max(10px,1.45cqw)}
+.bubble.chip::after{display:none}
+
+/* ── subtitles: the talk ── */
+.subs{position:relative;z-index:4;width:min(62rem,100% - 2.5rem);margin:0 auto;height:clamp(6.5rem,17vh,10rem);display:flex;flex-direction:column}
+.speaker{display:flex;align-items:center;justify-content:center;gap:.6rem;font-size:.6875rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);margin-bottom:.7rem}
+.speaker img{width:1.9rem;height:1.9rem;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--terra)}
+.wave{display:inline-flex;align-items:center;gap:2px;height:12px}
+.wave i{width:2px;height:12px;border-radius:1px;background:var(--terra);transform:scaleY(.25)}
+.playing .wave i{animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:-.3s}.wave i:nth-child(3){animation-delay:-.6s}.wave i:nth-child(4){animation-delay:-.15s}
+@keyframes wv{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.lines{position:relative;flex:1}
+.line{position:absolute;left:0;right:0;top:0;margin:0;text-align:center;font-family:var(--serif);font-size:clamp(1.25rem,2.5vw,2.3rem);line-height:1.22;letter-spacing:-.01em;color:var(--fg)}
+.line em{font-style:italic;color:var(--terra-dk)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
+.wi{display:inline-block}
+
+/* ── the last scene: your turn ── */
+.close{display:grid;grid-template-columns:auto minmax(0,34rem);gap:clamp(2rem,5vw,5rem);align-items:center}
+.arch{width:clamp(10rem,22cqh,17rem);aspect-ratio:3/4;border-radius:50% 50% 12px 12px / 38% 38% 12px 12px;overflow:hidden;box-shadow:0 24px 44px -22px rgba(18,26,36,.4);background:var(--recess)}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.eyebrow{color:var(--terra-dk);display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.eyebrow::before{content:"";width:1.75rem;height:1.5px;background:var(--terra)}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4.4vw,4rem);line-height:1.06;letter-spacing:-.02em;margin:0}
+.big em{font-style:italic;color:var(--terra-dk)}
+.ask{position:relative;margin-top:1.75rem;border:1px solid var(--fg-3);border-radius:.8rem;padding:1rem 1.2rem;font-size:clamp(.95rem,1.3vw,1.1rem);color:var(--fg-2);height:3.4rem;overflow:hidden}
+.ask span{position:absolute;left:1.2rem;top:1rem;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.ask::after{content:"";position:absolute;right:1.2rem;top:1rem;width:2px;height:1.3em;background:var(--terra-dk);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+.cta{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.9375rem;text-decoration:none;padding:.95rem 1.5rem;border-radius:999px;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cta-pri{background:var(--ink);color:var(--canvas)}
+.cta-pri:hover{background:var(--ink-hover);transform:translateY(-2px)}
+.cta-sec{color:var(--ink);border:1.5px solid var(--ink)}
+.cta-sec:hover{background:var(--wash);transform:translateY(-2px)}
+
+/* ── player ── */
+.ui{position:relative;z-index:6;display:flex;align-items:center;gap:1rem;padding:.5rem clamp(1rem,4vw,3rem) 1.25rem}
+.ui button{font:inherit;color:var(--fg);background:none;border:0;cursor:pointer}
+.ui-btn{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--rule)!important;display:grid;place-items:center;flex:none;transition:border-color .2s}
+.ui-btn:hover{border-color:var(--fg-3)!important}
+.ui-btn svg{width:14px;height:14px;fill:currentColor}
+.chapters{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;list-style:none;margin:0;padding:0}
+.chapters button{width:100%;text-align:left;padding:.5rem 0 0;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)!important;transition:color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapters button:hover,.chapters li.on button{color:var(--fg)!important}
+.seg{display:block;height:2px;background:var(--rule);border-radius:1px;overflow:hidden;margin-bottom:.55rem}
+.seg i{display:block;height:100%;background:var(--terra);transform-origin:0 50%;transform:scaleX(0)}
+
+
+@media (max-width:760px){
+  .topbar .brand b{display:none}
+  .chapters button .t{display:none}
+  .subs{height:clamp(7rem,20vh,9rem)}
+  .line{font-size:1.2rem}
+  .close{grid-template-columns:1fr;justify-items:start;gap:1.25rem}
+  .arch{width:7.5rem}
+  .big{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<section class="film" id="film" aria-label="A short talk from Vikram Rathour">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <a class="brand" href="index.html" target="_top" data-exit=""><img src="assets/logo-mark.png" alt="" width="47" height="36"><b>Vikram Rathour</b></a>
+    <a class="skipfilm" href="index.html" target="_top" data-exit="">Skip to the site</a>
+  </div>
+
+  <div class="theatre" id="theatre">
+
+    <!-- 1 · YOU: buried in reports -->
+    <div class="scene" id="s1">
+      <div class="set">
+        <svg viewBox="0 0 1000 500" aria-hidden="true">
+          <line class="floor" x1="0" y1="440" x2="1000" y2="440"/>
+          <g id="aBoss"></g>
+          <rect class="top" x="290" y="330" width="420" height="18" rx="6"/>
+          <rect class="front" x="320" y="348" width="360" height="92"/>
+          <g id="aReports"></g>
+        </svg>
+        <div class="layer" id="s1l"></div>
+      </div>
+    </div>
+
+    <!-- 2 · THE REAL PROBLEM -->
+    <div class="scene" id="s2">
+      <div class="set">
+        <svg viewBox="0 0 1000 500" aria-hidden="true">
+          <line class="floor" x1="0" y1="440" x2="1000" y2="440"/>
+          <g id="bTally">
+            <text class="mono" x="660" y="250">REDONE OR IGNORED · LAST 10 CASES</text>
+            <g fill="none" stroke="rgba(18,26,36,.25)" stroke-width="1.5">
+              <circle cx="667" cy="274" r="6"/><circle cx="686" cy="274" r="6"/><circle cx="705" cy="274" r="6"/><circle cx="724" cy="274" r="6"/><circle cx="743" cy="274" r="6"/>
+              <circle cx="762" cy="274" r="6"/><circle cx="781" cy="274" r="6"/><circle cx="800" cy="274" r="6"/><circle cx="819" cy="274" r="6"/><circle cx="838" cy="274" r="6"/>
+            </g>
+            <g id="bOn" fill="#C2633E"><circle cx="667" cy="274" r="6"/><circle cx="705" cy="274" r="6"/><circle cx="762" cy="274" r="6"/><circle cx="800" cy="274" r="6"/></g>
+          </g>
+          <g id="bStat74" opacity="0">
+            <text class="fig fig-terra" x="60" y="96" font-size="52">74%</text>
+            <text class="mono" x="60" y="122">OF AI BUILDERS NOW LET AGENTS RUN WORKFLOWS</text>
+          </g>
+          <g id="bStatPlan" opacity="0">
+            <text class="fig fig-terra" x="660" y="96" font-size="52">2.5x</text>
+            <text class="mono" x="660" y="122">WHAT COMPANIES SPENT ON AI, VS PLAN</text>
+          </g>
+          <g id="bHuman"></g>
+          <rect class="top" x="160" y="330" width="230" height="16" rx="6"/><rect class="front" x="178" y="346" width="194" height="94"/>
+          <path d="M226 330 L232 312 L280 312 L286 330 Z" fill="#33404F"/>
+          <g id="bBot"></g>
+          <text class="src" x="60" y="492">FIGURES: MENLO VENTURES, “2026: THE STATE OF ENTERPRISE AI”, NOV 2026</text>
+        </svg>
+        <div class="layer" id="s2l"></div>
+      </div>
+    </div>
+
+    <!-- 3 · YOUR EDGE -->
+    <div class="scene" id="s3">
+      <div class="set">
+        <svg viewBox="0 0 1000 500" aria-hidden="true">
+          <line class="floor" x1="0" y1="440" x2="1000" y2="440"/>
+          <g id="cStat" opacity="0">
+            <text class="fig fig-terra" x="500" y="88" font-size="66" text-anchor="middle">86%</text>
+            <text class="mono" x="500" y="116" text-anchor="middle">OF ENTERPRISE MODEL SPEND GOES TO TWO LABS</text>
+          </g>
+          <g id="cFirms"></g>
+          <text class="src" x="60" y="492">FIGURES: MENLO VENTURES, “2026: THE STATE OF ENTERPRISE AI”, NOV 2026</text>
+        </svg>
+        <div class="layer" id="s3l"></div>
+      </div>
+    </div>
+
+    <!-- 4 · HOW I WORK -->
+    <div class="scene" id="s4">
+      <div class="set">
+        <svg viewBox="0 0 1000 500" aria-hidden="true">
+          <line class="floor" x1="0" y1="440" x2="1000" y2="440"/>
+          <g id="dSeated"></g>
+          <rect class="top" x="105" y="330" width="190" height="16" rx="6"/><rect class="front" x="120" y="346" width="160" height="94"/>
+          <rect class="top" x="405" y="330" width="190" height="16" rx="6"/><rect class="front" x="420" y="346" width="160" height="94"/>
+          <path d="M470 330 L476 310 L524 310 L530 330 Z" fill="#33404F"/>
+          <rect id="dGlow" x="480" y="314" width="40" height="12" rx="2" fill="#9ED0C9" opacity=".25"/>
+          <g id="dEval" opacity="0">
+            <rect x="542" y="300" width="68" height="24" rx="12" fill="#2B5C57"/>
+            <text x="576" y="316" text-anchor="middle" fill="#F7F6F2" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700">EVAL ✓</text>
+          </g>
+          <g id="dStanding"></g>
+        </svg>
+        <div class="layer" id="s4l"></div>
+      </div>
+    </div>
+
+    <!-- 5 · YOUR TURN -->
+    <div class="scene" id="s5">
+      <div class="close">
+        <div class="arch" id="arch"><img src="assets/portrait.jpg" alt="Vikram Rathour"></div>
+        <div>
+          <span class="eyebrow label">Your turn</span>
+          <h2 class="big" id="h5" data-split>So. Where is your AI <em>stuck?</em></h2>
+          <div class="ask" aria-hidden="true">
+            <span>We bought the tools. Nothing changed.</span>
+            <span>My team doesn't trust what it does.</span>
+            <span>We don't know where to start.</span>
+          </div>
+          <div class="ctas">
+            <a class="cta cta-pri" href="index.html#s9" target="_top" data-exit="#s9">Tell me on a 45-minute call <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="cta cta-sec" href="index.html" target="_top" data-exit="">Open the book</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="subs" aria-live="off">
+    <div class="speaker"><img src="assets/portrait.jpg" alt="">Vikram<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <div class="lines" id="lines"></div>
+  </div>
+
+  <div class="ui" id="ui" hidden>
+    <button class="ui-btn" id="play" aria-label="Pause"><svg viewBox="0 0 14 14" id="playIcon"></svg></button>
+    <ol class="chapters" id="chapters">
+      <li><button data-go="c0"><span class="seg"><i></i></span><span class="t">You</span></button></li>
+      <li><button data-go="c1"><span class="seg"><i></i></span><span class="t">The real problem</span></button></li>
+      <li><button data-go="c2"><span class="seg"><i></i></span><span class="t">Your edge</span></button></li>
+      <li><button data-go="c3"><span class="seg"><i></i></span><span class="t">How I work</span></button></li>
+      <li><button data-go="c4"><span class="seg"><i></i></span><span class="t">Your turn</span></button></li>
+    </ol>
+    <button class="ui-btn" id="replay" aria-label="Watch again"><svg viewBox="0 0 14 14"><path d="M7 2a5 5 0 1 1-4.6 3H.6L3.3 2l2.6 3H3.9A3.6 3.6 0 1 0 7 3.4z"/></svg></button>
+  </div>
+</section>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  if (!window.gsap) return;
+  document.documentElement.classList.add('film-js');
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  var tl = gsap.timeline({ paused: true, onUpdate: paint, onComplete: paint });
+
+  // ── drawing helpers ──
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var SMILE = 'M-8 -136 Q0 -130 8 -136', FLAT = 'M-8 -134 Q0 -134 8 -134', FROWN = 'M-8 -131 Q0 -137 8 -131', GASP = 'M-5 -133 Q0 -126 5 -133';
+  var HAIR = {
+    short: 'M-33 -150 C-36 -192 36 -194 33 -150 C30 -168 18 -176 0 -176 C-18 -176 -30 -168 -33 -150 Z',
+    long:  'M-34 -146 C-40 -197 40 -197 34 -146 L36 -112 L24 -112 L26 -150 C20 -170 -20 -170 -26 -150 L-24 -112 L-36 -112 Z',
+    bald:  'M-33 -146 C-34 -158 -31 -166 -27 -169 L-25 -150 Z M33 -146 C34 -158 31 -166 27 -169 L25 -150 Z'
+  };
+
+  // eyes blink on their own, at random, so every character feels alive
+  function blink(eyes) {
+    if (reduce) return;
+    gsap.to(eyes, { scaleY: .1, transformOrigin: '50% 50%', duration: .07, yoyo: true, repeat: 1,
+      delay: gsap.utils.random(1.8, 5), onComplete: function () { blink(eyes); } });
+  }
+
+  // a person: origin is the bottom of the torso; standing people get legs below it
+  function person(parent, o) {
+    var p = { g: el('g', {}, parent) };
+    if (o.standing) {
+      p.legL = el('rect', { x: -26, y: -8, width: 20, height: 98, rx: 9, fill: '#2E3744' }, p.g);
+      p.legR = el('rect', { x: 6, y: -8, width: 20, height: 98, rx: 9, fill: '#2E3744' }, p.g);
+    }
+    el('path', { d: 'M-50 0 C-50 -72 -40 -110 0 -110 C40 -110 50 -72 50 0 Z', fill: o.top }, p.g);
+    if (o.shirt) el('path', { d: 'M-15 -108 L0 -82 L15 -108 Z', fill: o.shirt }, p.g);
+    if (o.tie) el('path', { d: 'M-4 -100 L4 -100 L6 -70 L0 -62 L-6 -70 Z', fill: o.tie }, p.g);
+    if (o.lanyard) {
+      el('path', { d: 'M-15 -106 L0 -62 L15 -106', fill: 'none', stroke: o.lanyard, 'stroke-width': 3 }, p.g);
+      el('rect', { x: -9, y: -64, width: 18, height: 22, rx: 3, fill: '#F7F6F2' }, p.g);
+    }
+    if (o.pin) el('circle', { cx: -27, cy: -78, r: 6, fill: o.pin }, p.g);
+    el('rect', { x: -9, y: -124, width: 18, height: 18, rx: 4, fill: o.skin }, p.g);
+    p.head = el('g', {}, p.g);
+    el('circle', { cx: 0, cy: -150, r: 32, fill: o.skin }, p.head);
+    el('path', { d: HAIR[o.hair], fill: o.hairColor }, p.head);
+    if (o.bun) el('circle', { cx: 0, cy: -186, r: 12, fill: o.hairColor }, p.head);
+    if (o.glasses) {
+      el('circle', { cx: -11, cy: -150, r: 9, fill: 'none', stroke: '#121A24', 'stroke-width': 2 }, p.head);
+      el('circle', { cx: 11, cy: -150, r: 9, fill: 'none', stroke: '#121A24', 'stroke-width': 2 }, p.head);
+      el('line', { x1: -2, y1: -150, x2: 2, y2: -150, stroke: '#121A24', 'stroke-width': 2 }, p.head);
+    }
+    p.eyes = el('g', {}, p.head);
+    el('ellipse', { cx: -11, cy: -150, rx: 3.3, ry: 4.3, fill: '#121A24' }, p.eyes);
+    el('ellipse', { cx: 11, cy: -150, rx: 3.3, ry: 4.3, fill: '#121A24' }, p.eyes);
+    p.mouth = el('path', { d: o.mouth || SMILE, fill: 'none', stroke: '#121A24', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, p.head);
+    gsap.set(p.g, { x: o.x, y: o.y, scale: o.s || 1, svgOrigin: '0 0' });
+    gsap.set(p.head, { transformOrigin: '50% 100%' });
+    blink(p.eyes);
+    return p;
+  }
+
+  // the AI: a screen with a face; origin is the bottom of its stand (or its feet)
+  var M_SMILE = 'M-18 -56 Q0 -47 18 -56', M_FLAT = 'M-18 -53 Q0 -53 18 -53', M_SAD = 'M-18 -49 Q0 -58 18 -49';
+  function machine(parent, o) {
+    var m = { g: el('g', {}, parent) };
+    if (o.feet) {
+      el('rect', { x: -24, y: -32, width: 9, height: 32, rx: 4.5, fill: '#2B5C57' }, m.g);
+      el('rect', { x: 15, y: -32, width: 9, height: 32, rx: 4.5, fill: '#2B5C57' }, m.g);
+    } else {
+      el('rect', { x: -10, y: -30, width: 20, height: 30, fill: '#33404F' }, m.g);
+      el('rect', { x: -36, y: -8, width: 72, height: 8, rx: 4, fill: '#33404F' }, m.g);
+    }
+    el('rect', { x: -75, y: -135, width: 150, height: 105, rx: 18, fill: '#1F2B3A', stroke: '#2B5C57', 'stroke-width': 3 }, m.g);
+    m.eyes = el('g', {}, m.g);
+    el('rect', { x: -32, y: -104, width: 16, height: 26, rx: 8, fill: '#9ED0C9' }, m.eyes);
+    el('rect', { x: 16, y: -104, width: 16, height: 26, rx: 8, fill: '#9ED0C9' }, m.eyes);
+    m.mouth = el('path', { d: o.mouth || M_SMILE, fill: 'none', stroke: '#9ED0C9', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, m.g);
+    gsap.set(m.g, { x: o.x, y: o.y, scale: o.s || 1, svgOrigin: '0 0' });
+    blink(m.eyes);
+    return m;
+  }
+
+  // wrap every word so it can rise into place; keeps <em>
+  function split(node) {
+    [].slice.call(node.childNodes).forEach(function (c) {
+      if (c.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span'), i = document.createElement('span');
+          w.className = 'w'; i.className = 'wi'; i.textContent = part;
+          w.appendChild(i); frag.appendChild(w);
+        });
+        c.parentNode.replaceChild(frag, c);
+      } else if (c.nodeType === 1) split(c);
+    });
+    return node.querySelectorAll('.wi');
+  }
+
+  // ── storytelling vocabulary ──
+  // say: one subtitle line, spoken word by word; returns when the next line can start
+  var lines = $('#lines');
+  function say(html, at) {
+    var p = document.createElement('p');
+    p.className = 'line'; p.innerHTML = html;
+    lines.appendChild(p);
+    var ws = split(p), n = ws.length;
+    tl.fromTo(p, { autoAlpha: 0 }, { autoAlpha: 1, duration: .01 }, at)
+      .fromTo(ws, { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .45, ease: 'power3.out', stagger: .14 }, at);
+    var end = at + n * .14 + Math.max(1.3, n * .2);
+    tl.to(p, { autoAlpha: 0, y: -12, duration: .3, ease: 'power2.in' }, end)
+      .set(p, { y: 0 }, end + .3);
+    return end + .3;
+  }
+  // bubble: a character speaks; x and y are percentages of the set
+  function bubble(layer, x, y, html, at, dur, cls) {
+    var b = document.createElement('div');
+    b.className = 'bubble ' + (cls || ''); b.innerHTML = html;
+    b.style.left = x + '%'; b.style.top = y + '%';
+    $(layer).appendChild(b);
+    var ws = split(b);
+    var right = / r( |$)/.test(' ' + (cls || ''));
+    gsap.set(b, { xPercent: right ? -85 : -50, yPercent: -100, transformOrigin: (right ? '85%' : '50%') + ' 100%' });
+    tl.fromTo(b, { autoAlpha: 0, scale: .5, y: 10 }, { autoAlpha: 1, scale: 1, y: 0, duration: .45, ease: 'back.out(2.2)' }, at)
+      .fromTo(ws, { opacity: 0 }, { opacity: 1, duration: .15, stagger: .07 }, at + .1);
+    if (dur) tl.to(b, { autoAlpha: 0, scale: .85, duration: .25, ease: 'power2.in' }, at + dur);
+    return b;
+  }
+  function show(s, at) { tl.fromTo(s, { autoAlpha: 0 }, { autoAlpha: 1, duration: .5 }, at); }
+  function hide(s, at) {
+    tl.to(s, { autoAlpha: 0, filter: 'blur(8px)', duration: .5, ease: 'power2.in' }, at)
+      .set(s, { filter: 'blur(0px)' }, at + .5);
+  }
+  function appear(t, at, d) { tl.fromTo(t, { opacity: 0 }, { opacity: 1, duration: d || .5 }, at); }
+  function odd(n) { n = Math.max(1, Math.round(n)); return n % 2 ? n : n + 1; }
+  function nod(p, at, n) { tl.to(p.head, { y: 5, duration: .16, yoyo: true, repeat: odd((n || 2) * 2 - 1), ease: 'sine.inOut' }, at); }
+  function shake(p, at) { tl.to(p.head, { rotation: 7, duration: .14, yoyo: true, repeat: 5, ease: 'sine.inOut' }, at); }
+  function talk(p, at, dur) { tl.to(p.head, { rotation: -4, duration: .3, yoyo: true, repeat: odd(dur / .3), ease: 'sine.inOut' }, at); }
+  function mood(p, d, at) { tl.to(p.mouth, { attr: { d: d }, duration: .3 }, at); }
+  function look(p, x, at) { tl.to(p.eyes, { x: x, duration: .3 }, at); }
+  function walk(p, at, x, dur) {
+    var r = odd(dur / .25);
+    tl.to(p.g, { x: x, duration: dur, ease: 'power1.inOut' }, at);
+    if (p.legL) tl.to(p.legL, { rotation: 16, transformOrigin: '50% 0%', duration: .25, yoyo: true, repeat: r, ease: 'sine.inOut' }, at)
+      .to(p.legR, { rotation: -16, transformOrigin: '50% 0%', duration: .25, yoyo: true, repeat: r, ease: 'sine.inOut' }, at);
+    tl.to(p.head || p.g, { y: p.head ? -3 : '-=6', duration: .25, yoyo: true, repeat: r, ease: 'sine.inOut' }, at);
+  }
+  function count(o, at, d, fmt) {
+    tl.fromTo(o.v, { v: o.from }, { v: o.to, duration: d, ease: 'power3.inOut',
+      onUpdate: function () { o.node.textContent = fmt(o.v.v); } }, at);
+  }
+
+  var e, T, t;
+
+  // ═════ 1 · YOU: empathy first ═════
+  var boss = person($('#aBoss'), { x: 500, y: 412, s: .9, skin: '#C68B62', hair: 'short', hairColor: '#2A1E17', top: '#2B3A4C', shirt: '#F7F6F2', tie: '#C2633E', glasses: true, mouth: FLAT });
+  var TITLES = [
+    ['STATE OF', 'ENTERPRISE AI'], ['AGENTS ARE', 'HERE'], ['AI TRENDS', 'Q4 OUTLOOK'], ['YOUR WEEKLY', 'AI DIGEST'],
+    ['THE GEN AI', 'PLAYBOOK'], ['THE AI-FIRST', 'CEO'], ['10 USE CASES', 'TO STEAL'], ['WHAT BOARDS', 'ASK ABOUT AI'],
+    ['THE MODEL', 'WARS'], ['AI IN 2027', 'PREDICTIONS'], ['WHY AI PILOTS', 'FAIL'], ['THE AGENTIC', 'ENTERPRISE']
+  ];
+  // where each report lands: two piles on the desk, the rest on the floor
+  var LAND = [[360, 292, -6], [640, 294, 7], [372, 250, 4], [628, 252, -5], [355, 208, -9], [645, 210, 10],
+              [190, 412, -14], [820, 414, 12], [250, 416, 18], [760, 410, -10], [130, 418, 6], [880, 416, -20]];
+  var reports = TITLES.map(function (tt, i) {
+    var g = el('g', {}, $('#aReports'));
+    el('rect', { x: -62, y: -40, width: 124, height: 80, rx: 5, fill: i % 3 ? '#FFFFFF' : '#F0EFEA', stroke: 'rgba(18,26,36,.18)' }, g);
+    el('rect', { x: -62, y: -40, width: 124, height: 12, rx: 5, fill: ['#C2633E', '#2B5C57', '#33404F'][i % 3] }, g);
+    el('text', { x: -52, y: -10, 'font-family': 'Plus Jakarta Sans,sans-serif', 'font-size': 10.5, 'font-weight': 700, fill: '#121A24' }, g).textContent = tt[0];
+    el('text', { x: -52, y: 4, 'font-family': 'Plus Jakarta Sans,sans-serif', 'font-size': 10.5, 'font-weight': 700, fill: '#121A24' }, g).textContent = tt[1];
+    el('rect', { x: -52, y: 16, width: 80, height: 4, rx: 2, fill: 'rgba(18,26,36,.15)' }, g);
+    el('rect', { x: -52, y: 25, width: 56, height: 4, rx: 2, fill: 'rgba(18,26,36,.15)' }, g);
+    gsap.set(g, { x: LAND[i][0], y: LAND[i][1], rotation: LAND[i][2], svgOrigin: '0 0' });
+    return g;
+  });
+  T = 0; tl.addLabel('c0', T); show('#s1', T);
+  reports.forEach(function (g, i) {
+    var at = T + .2 + i * .32;
+    tl.fromTo(g, { y: -140, x: LAND[i][0] + gsap.utils.random(-60, 60), rotation: gsap.utils.random(-40, 40) },
+      { y: LAND[i][1], x: LAND[i][0], rotation: LAND[i][2], duration: .55, ease: 'power2.in' }, at)
+      .to(g, { y: LAND[i][1] - 6, duration: .08, yoyo: true, repeat: 1, ease: 'power1.out' }, at + .55);
+  });
+  // the boss glances at each new arrival
+  [-6, 6, -6, 6, 0].forEach(function (x, i) { look(boss, x, T + .5 + i * .7); });
+  e = say('You don’t need another <em>AI report.</em>', T + .3);
+  e = say('You’ve read more about AI this year than <em>I ever will.</em>', e);
+  bubble('#s1l', 50, 40, 'Another one?', T + 4.2, 1.8);
+  mood(boss, FROWN, T + 4.2);
+  t = e;
+  e = say('So let’s skip the trends. Let’s talk about <em>yours.</em>', e);
+  tl.to(reports, { x: '+=1000', rotation: '+=35', duration: .7, ease: 'power2.in', stagger: .04 }, t + 1.2);
+  mood(boss, SMILE, t + 1.8);
+  look(boss, 0, t + 1.8);
+  nod(boss, t + 2, 1);
+  hide('#s1', e);
+
+  // ═════ 2 · THE REAL PROBLEM ═════
+  var human = person($('#bHuman'), { x: 256, y: 412, s: .9, skin: '#C68B62', hair: 'long', hairColor: '#2A1E17', top: '#2B5C57', lanyard: '#E8A184', mouth: FLAT });
+  var agent = machine($('#bBot'), { x: 520, y: 440, s: .55, feet: true });
+  T = e + .2; tl.addLabel('c1', T); show('#s2', T);
+  tl.fromTo(agent.g, { x: 700, opacity: 0 }, { x: 520, opacity: 1, duration: 1, ease: 'power2.out' }, T + .3)
+    .fromTo('#bOn circle', { opacity: 0 }, { opacity: 0, duration: .01 }, T);
+  e = say('Somewhere in your business, an AI is doing something <em>no one fully trusts.</em>', T + .4);
+  appear('#bStat74', T + 1.2, .6);
+  t = e;
+  bubble('#s2l', 52, 63, 'CASE 4471 · AUTO-CLOSED ✓', t - 1.6, 2.6, 'ai');
+  bubble('#s2l', 26, 47, 'Wait. Who <em>decided</em> that?', t - .2, 2.4);
+  mood(human, FROWN, t - .2);
+  shake(human, t);
+  tl.to(agent.eyes, { scaleY: .4, y: 8, transformOrigin: '50% 100%', duration: .3 }, t + .6);
+  mood(agent, M_SAD, t + .6);
+  e = say('So your people redo its work. Or quietly <em>ignore it.</em>', e + .6);
+  tl.fromTo('#bOn circle', { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .3, stagger: .25, ease: 'back.out(3)' }, e - 3.2);
+  t = e;
+  e = say('Meanwhile, companies spent <em>2.5 times</em> what they planned on AI this year.', e);
+  appear('#bStatPlan', t + 1.2, .6);
+  hide('#s2', e);
+
+  // ═════ 3 · YOUR EDGE ═════
+  var firms = [
+    { x: 200, label: 'YOUR COMPETITOR', skin: '#8D5A3B', hair: 'short', hairColor: '#1A1A1A', top: '#3A2F2A' },
+    { x: 500, label: 'YOU', skin: '#C68B62', hair: 'short', hairColor: '#2A1E17', top: '#2B3A4C', glasses: true, tie: '#C2633E' },
+    { x: 800, label: 'THEIR COMPETITOR', skin: '#E8B896', hair: 'long', hairColor: '#6B4A2B', top: '#23413D' }
+  ].map(function (f) {
+    var g = el('g', {}, $('#cFirms'));
+    el('text', { class: 'mono', x: f.x + 20, y: 196, 'text-anchor': 'middle' }, g).textContent = f.label;
+    var p = person(g, { x: f.x - 25, y: 368, s: .8, standing: true, skin: f.skin, hair: f.hair, hairColor: f.hairColor, top: f.top, shirt: '#F7F6F2', tie: f.tie, glasses: f.glasses });
+    var m = machine(g, { x: f.x + 65, y: 440, s: .42, feet: true });
+    return { g: g, p: p, m: m };
+  });
+  T = e + .2; tl.addLabel('c2', T); show('#s3', T);
+  tl.fromTo(firms.map(function (f) { return f.g; }), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .6, stagger: .2, ease: 'power3.out' }, T + .2);
+  e = say('And your competitors are buying <em>the same models</em> you are.', T + .4);
+  appear('#cStat', T + 2, .6);
+  firms.forEach(function (f, i) { tl.to(f.m.g, { y: '-=14', duration: .2, yoyo: true, repeat: 1, ease: 'power2.out' }, T + 2.4 + i * .15); });
+  t = e;
+  e = say('So the model isn’t your edge. <em>Everything around it is.</em>', e);
+  tl.to([firms[0].g, firms[2].g], { opacity: .3, duration: .6 }, t + .3);
+  bubble('#s3l', 37, 66, 'your data', t + 1.2, null, 'chip');
+  bubble('#s3l', 66, 66, 'your rules', t + 1.5, null, 'chip');
+  bubble('#s3l', 52, 34.5, 'your people’s judgment', t + 1.8, null, 'chip');
+  nod(firms[1].p, t + 2.2, 1);
+  e = Math.max(e, t + 4);
+  hide('#s3', e);
+
+  // ═════ 4 · HOW I WORK ═════
+  var inv = person($('#dSeated'), { x: 200, y: 412, s: .9, skin: '#C68B62', hair: 'long', hairColor: '#2A1E17', top: '#2B5C57', lanyard: '#E8A184', mouth: FLAT });
+  var eng = person($('#dSeated'), { x: 500, y: 412, s: .9, skin: '#E8B896', hair: 'short', hairColor: '#6B4A2B', bun: true, top: '#C2633E' });
+  var spon = person($('#dStanding'), { x: 880, y: 350, s: .95, standing: true, skin: '#C68B62', hair: 'short', hairColor: '#2A1E17', top: '#2B3A4C', shirt: '#F7F6F2', tie: '#C2633E', glasses: true, mouth: FLAT });
+  var me = person($('#dStanding'), { x: -90, y: 350, s: .95, standing: true, skin: '#B07A55', hair: 'bald', hairColor: '#B9B4AA', top: '#1F2E48', shirt: '#DDE6F2', pin: '#C2633E' });
+  T = e + .2; tl.addLabel('c3', T); show('#s4', T);
+  e = say('I’m Vikram. I build that part, <em>inside your team.</em>', T + .3);
+  walk(me, T + .6, 330, 2.2);
+  t = e;
+  e = say('I sit with the people who’ll <em>use it.</em>', e);
+  bubble('#s4l', 33, 26, 'Show me how you decide.', t + .1, 2, 'vr');
+  talk(me, t + .1, 1.2);
+  bubble('#s4l', 18, 44, 'You’re the first to ask.', t + 2, 2);
+  mood(inv, SMILE, t + 2);
+  t = e;
+  e = say('It earns more trust only when it passes <em>your experts’ tests.</em>', e);
+  walk(me, t, 640, 1.4);
+  bubble('#s4l', 64, 26, 'Ship it Thursday?', t + 1.5, 1.7, 'vr');
+  bubble('#s4l', 50, 50, 'If it passes the evals.', t + 2.5, 2);
+  tl.fromTo('#dEval', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .4, ease: 'back.out(2)' }, t + 3.6)
+    .to('#dGlow', { opacity: .9, duration: .4 }, t + 3.6);
+  t = e;
+  e = say('That’s how a tax authority closed cases <em>50% faster.</em>', e);
+  walk(me, t, 760, 1);
+  bubble('#s4l', 93, 28, 'Keep going.', t + 1.4, 1.8, 'r');
+  mood(spon, SMILE, t + 1.4);
+  nod(spon, t + 1.4, 2);
+  t = e;
+  e = say('Then I step out. <em>On purpose.</em>', e);
+  tl.to(me.g, { autoAlpha: 0, x: '-=60', duration: 1, ease: 'power1.in' }, t + .5);
+  hide('#s4', e);
+
+  // ═════ 5 · YOUR TURN ═════
+  T = e + .2; tl.addLabel('c4', T); show('#s5', T);
+  tl.fromTo('#arch', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut' }, T + .1)
+    .fromTo('#arch img', { scale: 1.3 }, { scale: 1, duration: 2, ease: 'expo.out' }, T + .1)
+    .fromTo('#s5 .eyebrow', { autoAlpha: 0 }, { autoAlpha: 1, duration: .5 }, T + .5)
+    .fromTo(split($('#h5')), { yPercent: 115 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: .08 }, T + .6)
+    .fromTo('#s5 .ask', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .5 }, T + 1.6);
+  // the visitor's answer types itself, three times
+  $$('#s5 .ask span').forEach(function (s, i, all) {
+    var at = T + 2 + i * 3, n = s.textContent.length;
+    tl.fromTo(s, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: n * .045, ease: 'steps(' + n + ')' }, at);
+    if (i < all.length - 1) tl.to(s, { clipPath: 'inset(0 100% 0 0)', duration: .5, ease: 'steps(' + n + ')' }, at + 2.4);
+  });
+  tl.fromTo('#s5 .cta', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .5, stagger: .12 }, T + 2.4);
+  e = say('First call is 45 minutes. I’ll mostly listen.', T + 1.6);
+  e = say('And if I’m not the right person, <em>I’ll tell you.</em>', e);
+  tl.to({}, { duration: .5 }, Math.max(e, T + 9));
+
+  // ── player ──
+  var starts = ['c0', 'c1', 'c2', 'c3', 'c4'].map(function (l) { return tl.labels[l]; });
+  var segs = $$('#chapters .seg i'), items = $$('#chapters li');
+  var PAUSE = '<rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/>';
+  var PLAY = '<path d="M3 1.5v11l9-5.5z"/>';
+  var film = $('#film'), userPaused = false, inView = true;
+  function paint() {
+    var now = tl.time(), dur = tl.duration();
+    starts.forEach(function (s, i) {
+      var end = i < starts.length - 1 ? starts[i + 1] : dur;
+      segs[i].style.transform = 'scaleX(' + gsap.utils.clamp(0, 1, (now - s) / (end - s)) + ')';
+      items[i].classList.toggle('on', (now >= s && now < end) || (i === starts.length - 1 && now >= end));
+    });
+    var playing = !tl.paused() && tl.progress() < 1;
+    film.classList.toggle('playing', playing);
+    $('#playIcon').innerHTML = playing ? PAUSE : PLAY;
+    $('#play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+  function toggle() {
+    if (tl.progress() === 1) tl.restart(); else tl.paused(!tl.paused());
+    userPaused = tl.paused(); paint();
+  }
+  $('#play').addEventListener('click', toggle);
+  $('#replay').addEventListener('click', function () { userPaused = false; tl.restart(); paint(); });
+  $$('#chapters button').forEach(function (b) {
+    b.addEventListener('click', function () { userPaused = false; tl.play(b.dataset.go); paint(); });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.code === 'Space' && ev.target === document.body) { ev.preventDefault(); toggle(); }
+  });
+  // on the home page the film plays in a frame over the book; leaving hands control back to it
+  var framed = window.parent !== window;
+  function leave(hash) { tl.pause(); window.parent.postMessage({ film: 'close', hash: hash || '' }, location.origin === 'null' ? '*' : location.origin); }
+  if (framed) {
+    $$('[data-exit]').forEach(function (a) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); leave(a.dataset.exit); });
+    });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') leave(''); });
+  }
+  // pause when nobody is watching; resume unless the visitor paused it
+  function resume() { if (!userPaused && inView && !document.hidden && tl.progress() < 1) tl.play(); else tl.pause(); paint(); }
+  document.addEventListener('visibilitychange', resume);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { inView = es[0].intersectionRatio > .4; resume(); }, { threshold: [0, .4, 1] }).observe(film);
+  }
+  $('#ui').hidden = false;
+
+  if (!reduce) {
+    gsap.to('.orb-a', { x: '18vw', y: '12vh', duration: 14, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.orb-b', { x: '-14vw', y: '-10vh', duration: 17, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  }
+
+  // ?t=12 freezes the film at that second, for reviewing a single frame
+  var at = new URLSearchParams(location.search).get('t');
+  if (at !== null) {
+    tl.seek(+at, false).pause(); userPaused = true; paint();
+    film.dataset.timing = JSON.stringify({ labels: tl.labels, duration: tl.duration() });
+  }
+  else if (reduce) { tl.progress(1).pause(); userPaused = true; paint(); }
+  else (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { tl.play(0); paint(); });
+})();
+</script>
+</body>
+</html>

@@ -296,9 +296,43 @@ body{font-size:1.0625rem}
   .leaf > .fdchart{width:clamp(26.25rem,42vw,36.25rem)}
   .portrait::before{transform:translate(1rem,1rem)}
 }
+/* ── the one-minute film: plays over the book once per visitor ── */
+.intro{position:fixed;inset:0;z-index:1000;background:var(--canvas);transition:opacity .6s var(--ease),visibility .6s}
+.intro.leaving{opacity:0;visibility:hidden}
+.intro iframe{display:block;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" hidden></div>
+<script>
+/* The film opens the site for first-time visitors. Deep links, returning
+   visitors and reduced motion go straight to the book; the cover links back to it. */
+(function(){
+  var intro=document.getElementById('intro'), KEY='vr-film-seen';
+  function seen(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function open(){
+    intro.innerHTML='<iframe src="film.html" title="A one-minute film from Vikram Rathour"></iframe>';
+    intro.classList.remove('leaving'); intro.hidden=false;
+    intro.firstChild.addEventListener('load',function(){this.focus()});
+  }
+  function close(hash){
+    try{localStorage.setItem(KEY,'1')}catch(e){}
+    intro.classList.add('leaving');
+    setTimeout(function(){intro.hidden=true;intro.innerHTML=''},600);
+    if(hash) location.hash=hash;
+  }
+  window.addEventListener('message',function(e){
+    if(e.source===(intro.firstChild&&intro.firstChild.contentWindow)&&e.data&&e.data.film==='close') close(e.data.hash);
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-film]'); if(!a) return;
+    e.preventDefault(); open();
+  });
+  var deep=location.hash&&location.hash!=='#s1';
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!seen()&&!deep&&!calm) open();
+})();
+</script>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" role="banner">
@@ -332,7 +366,7 @@ body{font-size:1.0625rem}
       <p class="say">Embedded in your team, from the first decision to a system your people rely on, and through the months it keeps getting better.</p>
       <p class="proof">25 years in banking, healthcare and manufacturing. No failed flagship platform.</p>
       <div class="starts"><button class="begin" data-go="2">See how I work <span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><a class="skim" href="details.html">or read everything in detail</a></div>
-      <p class="reads"><span>Read</span><a href="blueprint.html">The Production Blueprint</a><a href="judgment-room.html">The Judgment Room</a><a href="blog/index.html">Writing</a></p>
+      <p class="reads"><span>Read</span><a href="blueprint.html">The Production Blueprint</a><a href="judgment-room.html">The Judgment Room</a><a href="blog/index.html">Writing</a><span>Watch</span><a href="film.html" data-film>The one-minute film</a></p>
     </div>
   </section>
 

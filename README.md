@@ -35,6 +35,7 @@ only carry a small "Back to site" pill.
 | File | What it is |
 |------|------------|
 | `index.html` | The home page: a nine-page book you turn like a leaf (see **The home page book** below). The only page meant to be shared as the primary link. |
+| `film.html` | The one-minute film that opens the home page (see **The one-minute film** below). Also works on its own. Not indexed by search engines. |
 | `details.html` | The full 3D experience behind the home page's book: floating realm cards that tilt toward the cursor, parallax orbs, and the guided chapter reader (pivots, nine engagements, six outcomes, point of view, builds, CKDTracker), then working together and contact. Its hero and contact card use the same forward-deployed wording as the book. The book's "Read the detail" links open the matching chapter (`#work`, `#impact`, `#builds`) or section (`#working-together`, `#contact`); `#thesis` and `#point-of-view` also still work. |
 | `blueprint.html` | The consolidated report. Seven decisions between a pilot and a business result, phased pre-pilot, pilot-to-production and in-production. Every statistic carries a source and a date. Links out to the three papers as deep dives. |
 | `judgment-room.html` | Interactive. Five anonymised enterprise dilemmas. The visitor picks, then sees what actually happened. |
@@ -166,6 +167,30 @@ slightly different rule inside `index.html` because each of its pages must
 also fit top to bottom. The three technical papers keep their own fixed-width
 design: they are built in pixels and their interactive modules position
 things in pixels, so scaling them safely would mean reworking each paper.
+
+## The one-minute film
+
+First-time visitors to the home page see a self-playing, 59-second film before
+the book. It plays in a full-screen frame over the book (`#intro` in
+`index.html`), loaded from `film.html`. Five chapters, told as a talk to the
+visitor: "You" (empathy: they have read more AI reports than anyone), "The real
+problem" (AI nobody trusts), "Your edge" (everyone buys the same models), "How I
+work", and "Your turn" (the 45-minute call). Captions carry the words; the
+characters speak in speech bubbles. The figures come from Menlo Ventures, "2026:
+The State of Enterprise AI" (November 2026), credited on screen.
+
+- It plays once. A visit is remembered in the browser (`vr-film-seen` in local
+  storage), so returning visitors go straight to the book.
+- Links to a page other than the cover (`index.html#s9`) skip it, and so does
+  reduced motion.
+- "Skip to the site", "Open the book" and Esc close it onto the cover. "Tell me
+  on a 45-minute call" closes it onto page 9.
+- The cover's "Watch · The one-minute film" link plays it again.
+- Opened directly, `film.html` adds `?t=` to freeze a frame for review, for
+  example `film.html?t=30`.
+
+The animation uses GSAP 3.12.5 from cdnjs, loaded only by `film.html`. Everything
+is drawn in SVG and HTML, so the words stay real text.
 
 ## How the pages link together
 
